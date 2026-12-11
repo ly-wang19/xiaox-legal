@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkX · Super Agent — Mobile Companion</title>
+  <style>
+    :root { --bg:#050608; --card:#0E1116; --text:#FFFFFF; --muted:#93A0B0; --accent:#19B8FF; --accent2:#1F8BFF; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .wrap { max-width:760px; margin:48px auto; padding:0 20px; }
+    .card { background:var(--card); border:1px solid rgba(255,255,255,.11); border-radius:20px; padding:36px; }
+    .brand { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+    .badge { width:48px; height:48px; border-radius:14px; background:#0C1320; border:1px solid rgba(25,184,255,.4); display:grid; place-items:center; }
+    h1 { margin:0; font-size:1.75rem; }
+    .sub { color:var(--accent); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.82rem; letter-spacing:.14em; }
+    p { color:var(--muted); }
+    .links { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:26px; }
+    .btn { display:block; padding:14px 16px; border-radius:14px; background:#171C24; border:1px solid rgba(255,255,255,.1); color:#fff; text-decoration:none; font-weight:600; }
+    .btn:hover { border-color:var(--accent); }
+    .btn span { display:block; font-size:.8rem; color:var(--muted); font-weight:400; margin-top:3px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="brand">
+        <div class="badge">
+          <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <linearGradient id="g" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#1F8BFF"/><stop offset="1" stop-color="#19D3FF"/>
+            </linearGradient>
+            <path fill="url(#g)" d="M8 8h15l33 48H41zM41 8h15L39 32l-8-11zM25 33l8 11-10 12H8z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>WorkX · WorkX</h1>
+          <div class="sub">SUPER AGENT MOBILE WORKSPACE</div>
+        </div>
+      </div>
+      <p>WorkX is the native iOS companion app for your dedicated WorkX Super Agent server. Assign tasks, exchange rich documents and screenshots, approve self-repair rollouts with interactive action cards, monitor real-time service telemetry, and manage signed-in mobile devices directly from iPhone.</p>
+      <p>WorkX 移动客户端直连你的专属WorkX服务端，支持实时对话、图片与文档互传、审批卡片一键确认、运行状态巡检与登录设备管理。</p>
+      <div class="links">
+        <a class="btn" href="./privacy.html">Privacy Policy<span>隐私政策与数据说明</span></a>
+        <a class="btn" href="./terms.html">Terms of Use<span>服务条款与使用规范</span></a>
+        <a class="btn" href="./support.html">Support<span>帮助中心与联系我们</span></a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
