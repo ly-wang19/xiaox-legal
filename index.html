@@ -3,48 +3,266 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WorkX · Super Agent — Mobile Companion</title>
+  <title>WorkX — AI Work Super App | Context Vault, Calendar, Email, Slack &amp; Notion AI</title>
+  <meta name="description" content="WorkX is your unified AI Work Super App for iPhone: live streaming AI chat, multimodal PDF & screenshot Context Vault, 9 global app integrations, and automated Executive Morning Briefs." />
   <style>
-    :root { --bg:#050608; --card:#0E1116; --text:#FFFFFF; --muted:#93A0B0; --accent:#19B8FF; --accent2:#1F8BFF; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
-    .wrap { max-width:760px; margin:48px auto; padding:0 20px; }
-    .card { background:var(--card); border:1px solid rgba(255,255,255,.11); border-radius:20px; padding:36px; }
-    .brand { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
-    .badge { width:48px; height:48px; border-radius:14px; background:#0C1320; border:1px solid rgba(25,184,255,.4); display:grid; place-items:center; }
-    h1 { margin:0; font-size:1.75rem; }
-    .sub { color:var(--accent); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.82rem; letter-spacing:.14em; }
-    p { color:var(--muted); }
-    .links { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:26px; }
-    .btn { display:block; padding:14px 16px; border-radius:14px; background:#171C24; border:1px solid rgba(255,255,255,.1); color:#fff; text-decoration:none; font-weight:600; }
-    .btn:hover { border-color:var(--accent); }
-    .btn span { display:block; font-size:.8rem; color:var(--muted); font-weight:400; margin-top:3px; }
+    :root {
+      --bg: #05070B;
+      --bg2: #0B1018;
+      --card: rgba(16, 22, 33, 0.88);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-hi: rgba(25, 196, 255, 0.42);
+      --fg: #F7FAFF;
+      --muted: #99A7BA;
+      --accent: #19C4FF;
+      --accent2: #2575FF;
+      --ok: #2FD596;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", sans-serif;
+      background:
+        radial-gradient(900px 520px at 18% -8%, rgba(37, 117, 255, 0.22), transparent 60%),
+        radial-gradient(760px 440px at 85% 6%, rgba(25, 196, 255, 0.18), transparent 55%),
+        var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    nav {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(5, 7, 11, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 11px; background: #0C1524;
+      border: 1px solid rgba(25, 196, 255, 0.4); display: grid; place-items: center;
+      box-shadow: 0 6px 20px rgba(25, 196, 255, 0.22);
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    .lang-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--fg);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn:hover { border-color: var(--accent); }
+    .hero { padding: 76px 0 56px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(25, 196, 255, 0.11); border: 1px solid rgba(25, 196, 255, 0.3);
+      color: #8DE4FF; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      font-size: clamp(2.25rem, 5.2vw, 3.8rem); line-height: 1.08;
+      margin: 22px auto 18px; max-width: 820px; letter-spacing: -0.03em;
+      background: linear-gradient(180deg, #FFFFFF 0%, #B8D5F8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 680px; margin: 0 auto 30px; font-size: 1.12rem; color: var(--muted);
+    }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+    .cta-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 26px; border-radius: 14px; font-weight: 700; font-size: 1rem;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      color: #03101E; box-shadow: 0 12px 32px rgba(25, 196, 255, 0.28);
+    }
+    .cta-secondary {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 24px; border-radius: 14px; font-weight: 600; font-size: 1rem;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #fff;
+    }
+    .cta-secondary:hover { border-color: var(--accent); }
+    .section { padding: 48px 0; }
+    .section-title { font-size: 1.85rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .section-sub { color: var(--muted); margin: 0 0 28px; max-width: 660px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px; transition: border-color .2s ease;
+    }
+    .card:hover { border-color: var(--border-hi); }
+    .tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .app-chip {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .app-chip strong { font-size: 0.96rem; }
+    .app-chip span { font-size: 0.8rem; color: var(--muted); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .price-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 28px; }
+    .price-card.featured {
+      border-color: var(--border-hi);
+      background: linear-gradient(180deg, rgba(25, 196, 255, 0.10), rgba(16, 22, 33, 0.94));
+    }
+    .price { font-size: 2.2rem; font-weight: 800; margin: 10px 0 4px; letter-spacing: -0.03em; }
+    .price span { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+    .features { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 9px; color: #D4DFEC; font-size: 0.93rem; }
+    .features li::before { content: "✓ "; color: var(--ok); font-weight: 800; }
+    footer {
+      margin-top: 56px; border-top: 1px solid var(--border); padding: 34px 0 54px;
+      color: var(--muted); font-size: 0.9rem;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--accent); }
+    [data-lang="zh"] { display: none; }
+    body.zh [data-lang="en"] { display: none; }
+    body.zh [data-lang="zh"] { display: initial; }
+    body.zh div[data-lang="zh"], body.zh section[data-lang="zh"], body.zh p[data-lang="zh"], body.zh ul[data-lang="zh"], body.zh h1[data-lang="zh"], body.zh h2[data-lang="zh"], body.zh h3[data-lang="zh"] { display: block; }
+    @media (max-width: 640px) { .nav-links a.hide-sm { display: none; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <div class="brand">
-        <div class="badge">
-          <svg width="28" height="28" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <nav>
+    <div class="wrap nav-inner">
+      <a href="./index.html" class="brand">
+        <div class="logo">
+          <svg width="22" height="22" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
             <linearGradient id="g" x1="8" y1="56" x2="56" y2="8" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#1F8BFF"/><stop offset="1" stop-color="#19D3FF"/>
+              <stop stop-color="#2575FF"/><stop offset="1" stop-color="#19D3FF"/>
             </linearGradient>
             <path fill="url(#g)" d="M8 8h15l33 48H41zM41 8h15L39 32l-8-11zM25 33l8 11-10 12H8z"/>
           </svg>
         </div>
-        <div>
-          <h1>WorkX · WorkX</h1>
-          <div class="sub">SUPER AGENT MOBILE WORKSPACE</div>
-        </div>
-      </div>
-      <p>WorkX is the native iOS companion app for your dedicated WorkX Super Agent server. Assign tasks, exchange rich documents and screenshots, approve self-repair rollouts with interactive action cards, monitor real-time service telemetry, and manage signed-in mobile devices directly from iPhone.</p>
-      <p>WorkX 移动客户端直连你的专属WorkX服务端，支持实时对话、图片与文档互传、审批卡片一键确认、运行状态巡检与登录设备管理。</p>
-      <div class="links">
-        <a class="btn" href="./privacy.html">Privacy Policy<span>隐私政策与数据说明</span></a>
-        <a class="btn" href="./terms.html">Terms of Use<span>服务条款与使用规范</span></a>
-        <a class="btn" href="./support.html">Support<span>帮助中心与联系我们</span></a>
+        <span>WorkX</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" class="hide-sm"><span data-lang="en">Features</span><span data-lang="zh">核心功能</span></a>
+        <a href="#integrations" class="hide-sm"><span data-lang="en">Integrations</span><span data-lang="zh">海外联动</span></a>
+        <a href="#pricing" class="hide-sm"><span data-lang="en">Pricing</span><span data-lang="zh">会员方案</span></a>
+        <a href="./support.html"><span data-lang="en">Support</span><span data-lang="zh">支持</span></a>
+        <button class="lang-btn" id="langToggle" type="button">中文 / EN</button>
       </div>
     </div>
-  </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill">
+        <span>WorkX 2.2</span> ·
+        <span data-lang="en">Live Streaming AI · Multimodal Context Vault · 9 Global Apps</span>
+        <span data-lang="zh">实时流式对话 · 多模态上下文记忆库 · 9 大海外应用联动</span>
+      </div>
+      <h1 data-lang="en">One AI Super App. Every Work Tool. Shared Memory Everywhere.</h1>
+      <h1 data-lang="zh">一个 AI 超级工作台，打通你的海外软件与跨应用上下文记忆。</h1>
+      <p data-lang="en">WorkX unifies live streaming AI chat, a multimodal Context Vault (import screenshots, PDFs &amp; docs), 9 connected productivity apps, and automated Daily Morning Briefs directly on iPhone.</p>
+      <p data-lang="zh">WorkX 将实时流式 AI 对话、可一键导入截图与 PDF 的统一上下文记忆库（Context Vault）、日历/邮箱/Slack/Notion 等 9 款海外协作软件，以及每日执行晨报全部汇聚在你的 iPhone 上。</p>
+      <div class="cta-row">
+        <a class="cta-primary" href="https://apps.apple.com/app/id6843670329" target="_blank" rel="noopener">
+          <span data-lang="en">Download on the App Store</span>
+          <span data-lang="zh">前往 App Store 下载 WorkX</span>
+        </a>
+        <a class="cta-secondary" href="#pricing">
+          <span data-lang="en">View Plans (Free &amp; Pro)</span>
+          <span data-lang="zh">查看免费版与 Pro 方案</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2 class="section-title"><span data-lang="en">Built for High-Output Executives &amp; Global Teams</span><span data-lang="zh">为高效决策者与跨国团队打造</span></h2>
+      <p class="section-sub"><span data-lang="en">Stop re-explaining your projects to every chatbot. Teach WorkX once and stay in sync across every channel.</span><span data-lang="zh">告别在每个 AI 里重复贴背景资料——记一次，全渠道自动沿用。</span></p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="tag">LIVE SSE STREAMING</div>
+          <h3><span data-lang="en">Instant Token-by-Token AI Chat</span><span data-lang="zh">毫秒级实时流式 AI 对话</span></h3>
+          <p><span data-lang="en">Watch answers stream live with zero waiting, voice dictation, image vision, PDF &amp; DOCX analysis, and instant stop control.</span><span data-lang="zh">逐字实时输出、语音听写输入、截图视觉理解、PDF/Word 文档直读，长回复无需干等。</span></p>
+        </div>
+        <div class="card">
+          <div class="tag">CONTEXT VAULT</div>
+          <h3><span data-lang="en">Screenshot &amp; PDF Smart Ingestion</span><span data-lang="zh">截图与 PDF 一键入上下文记忆库</span></h3>
+          <p><span data-lang="en">Drop a screenshot, contract PDF, or meeting doc — WorkX distills exact facts, budgets, dates, and decisions into reusable memory shared across every app.</span><span data-lang="zh">随手上传合同 PDF、会议纪要或白板截图，AI 自动提炼关键数据、节点与结论存入 Context Vault，全平台共享召回。</span></p>
+        </div>
+        <div class="card">
+          <div class="tag">EXECUTIVE WORK HUB</div>
+          <h3><span data-lang="en">Auto Morning Brief &amp; Live Tasks</span><span data-lang="zh">自动今日晨报与交互式工作中心</span></h3>
+          <p><span data-lang="en">One tap synthesizes your synced Calendar, Inbox, GitHub/Linear issues, and open tasks into an executive morning brief with daily iPhone reminders.</span><span data-lang="zh">一键综合日历、邮件、GitHub/Linear 任务与记忆库生成执行晨报，支持每日定时提醒与任务勾选跟进。</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="integrations" class="section">
+      <h2 class="section-title"><span data-lang="en">9 Global App Integrations</span><span data-lang="zh">原生联动 9 款海外主流协作软件</span></h2>
+      <p class="section-sub"><span data-lang="en">Encrypted at rest with Fernet AES keys, SSRF-hardened, supporting two-way sync into your Context Vault and outbound action dispatch.</span><span data-lang="zh">所有凭据均在服务端加密存储并前端脱敏，支持反向拉取动态进记忆库，也支持对话中直接分发消息与建单。</span></p>
+      <div class="apps-grid">
+        <div class="app-chip"><strong>Google / iCal Calendar</strong><span><span data-lang="en">Live schedule sync &amp; Morning Brief</span><span data-lang="zh">日程实时同步与晨报聚合</span></span></div>
+        <div class="app-chip"><strong>Gmail &amp; IMAP Email</strong><span><span data-lang="en">Inbox digest into Context Vault</span><span data-lang="zh">重要邮件摘要自动沉淀</span></span></div>
+        <div class="app-chip"><strong>Telegram Bot</strong><span><span data-lang="en">2-way chat synced with iPhone</span><span data-lang="zh">真双向对话，与 iPhone 实时同步</span></span></div>
+        <div class="app-chip"><strong>Slack</strong><span><span data-lang="en">Channel digest, dispatch &amp; @mentions</span><span data-lang="zh">频道摘要、推送与 @WorkX 回复</span></span></div>
+        <div class="app-chip"><strong>Notion</strong><span><span data-lang="en">Read workspace &amp; create pages</span><span data-lang="zh">双向读写工作区文档与数据库</span></span></div>
+        <div class="app-chip"><strong>Linear</strong><span><span data-lang="en">Sync assigned issues &amp; create tasks</span><span data-lang="zh">同步指派任务与一键建单</span></span></div>
+        <div class="app-chip"><strong>GitHub</strong><span><span data-lang="en">Pull open issues &amp; file tickets</span><span data-lang="zh">同步仓库 Issues 与快速提单</span></span></div>
+        <div class="app-chip"><strong>Discord</strong><span><span data-lang="en">Rich embed alerts &amp; brief feeds</span><span data-lang="zh">频道卡片播报与自动简报</span></span></div>
+        <div class="app-chip"><strong>Zapier / Make / n8n</strong><span><span data-lang="en">Universal HTTPS Webhook automation</span><span data-lang="zh">通用 HTTPS Webhook 自动化</span></span></div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2 class="section-title"><span data-lang="en">Simple, Transparent Pricing</span><span data-lang="zh">透明灵活的会员方案</span></h2>
+      <p class="section-sub"><span data-lang="en">Start free immediately with zero invite code. Upgrade to WorkX Pro via Apple In-App Purchase anytime.</span><span data-lang="zh">免邀请码注册即用；需要高频旗舰 AI 与全平台同步时随时通过 Apple 订阅升级 WorkX Pro。</span></p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="tag">FREE STARTER</div>
+          <div class="price">$0 <span>/ forever</span></div>
+          <ul class="features">
+            <li><span data-lang="en">5 streaming AI chats per day</span><span data-lang="zh">每天 5 次实时流式 AI 对话</span></li>
+            <li><span data-lang="en">Up to 2 Context Vault memory packs</span><span data-lang="zh">最多 2 份跨软件上下文记忆包</span></li>
+            <li><span data-lang="en">Up to 2 custom Work Rules</span><span data-lang="zh">最多 2 条自定义工作规矩</span></li>
+            <li><span data-lang="en">1 connected global app</span><span data-lang="zh">绑定 1 个海外协作软件</span></li>
+          </ul>
+        </div>
+        <div class="price-card featured">
+          <div class="tag">WORKX PRO · EXECUTIVE AI</div>
+          <div class="price">$29.99 <span>/ mo &nbsp;·&nbsp; or $249.99 / yr (Save 30%)</span></div>
+          <ul class="features">
+            <li><span data-lang="en">High-allowance frontier streaming AI (up to 60/day, 900/mo)</span><span data-lang="zh">高额旗舰实时流式 AI（每日 60 条 / 月最高 900 条）</span></li>
+            <li><span data-lang="en">30 Context Vault packs + PDF/Screenshot Vision Ingest</span><span data-lang="zh">30 份上下文记忆库 + PDF/截图 AI 智能提炼入库</span></li>
+            <li><span data-lang="en">Connect up to 12 apps across all 9 global platforms + 2-Way Sync</span><span data-lang="zh">同时连接全部 9 大海外平台（最多 12 个连接）+ 双向同步</span></li>
+            <li><span data-lang="en">Daily Executive Morning Briefs &amp; 30 custom Work Rules</span><span data-lang="zh">每日自动执行晨报与 30 条自定义工作规矩</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 WorkX · Teng Liu. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy / 隐私政策</a>
+        <a href="./terms.html">Terms of Use / 服务条款</a>
+        <a href="./support.html">Support / 帮助支持</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('langToggle');
+      if (navigator.language && navigator.language.toLowerCase().startsWith('zh')) {
+        document.body.classList.add('zh');
+      }
+      btn.addEventListener('click', function () {
+        document.body.classList.toggle('zh');
+      });
+    })();
+  </script>
 </body>
 </html>
